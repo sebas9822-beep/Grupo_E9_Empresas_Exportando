@@ -1,6 +1,6 @@
 # datos/limpios
 
-Aquí quedan los datos después de limpiarlos. Cada archivo de esta carpeta se produce con código (`pipeline/p09_bd_depurada.py` y `pipeline/p10_capa_analitica.py`), nunca a mano.
+Aquí quedan los datos después de limpiarlos. Cada archivo de esta carpeta se produce con código (`pipeline/p09_bd_depurada.py`, `pipeline/p10_capa_analitica.py`, `resolver/scripts/exportar_base_indicadores.py` o los cuadernos de `notebooks/`), nunca a mano.
 
 > **La BD principal para trabajar es `bd_analitica/`** (capa analítica sobre la depurada). Se arma con `python crear_bd_analitica.py`. Qué contiene y cómo se construyó: [docs/bd_principal_capa_analitica.md](../../docs/bd_principal_capa_analitica.md). Qué se limpió y por qué está en [bitacora.md](../../bitacora.md) y en [docs/limpieza_bd_depurada.md](../../docs/limpieza_bd_depurada.md).
 
@@ -15,6 +15,7 @@ Aquí quedan los datos después de limpiarlos. Cada archivo de esta carpeta se p
 | `bd_depurada/log_depuracion.parquet`, `diccionario_datos.parquet`, `info_bd.parquet` | Reglas de limpieza aplicadas, diccionario y metadatos |
 | `bd_depurada/ref_*.parquet` | Cifras oficiales de MinCIT y MinAgricultura para validar |
 | `directorio_exportadores_antioquenos.csv` / `.xlsx` | Las 3.195 empresas antioqueñas (vínculo A o B), una por fila; el Excel trae además la serie mensual y el diccionario |
+| `antioquia_partida_pais_anio.csv` | Base de los indicadores: lo que Antioquia vendió al exterior por año, partida y país, 2016-2025 (81.873 filas, sin NIT). Sale de `resolver/scripts/exportar_base_indicadores.py` |
 | `serie_mensual_antioquia.csv` | FOB y número de exportadores por mes |
 | `validacion_mincit_nme.csv`, `validacion_madr_agricolas.csv` | Cuadre contra las cifras oficiales |
 | `cobertura.json` | Periodo cubierto, totales y fecha de proceso |

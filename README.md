@@ -53,11 +53,16 @@ De enero de 2016 a diciembre de 2025: diez años completos.
 - La BD principal llega hasta septiembre de 2026, pero 2026 queda por fuera: es un año incompleto y no se puede comparar con los demás.
 
 ### 6. Cuatro indicadores
-Qué mide y cómo se calcula:
-- Participación de cada país en las exportaciones de cada producto (%).
-- Concentración en los tres principales países compradores (%).
-- Número de países compradores por producto.
-- Evolución anual de la concentración de las exportaciones (%).
+> Calculados en [notebooks/03_indicadores.ipynb](notebooks/03_indicadores.ipynb) sobre `datos/limpios/antioquia_partida_pais_anio.csv`: cada fila es lo que Antioquia le vendió a un país de un producto (partida) en un año. La tabla es la salida de la celda 14.
+
+| Indicador | Valor | Fórmula | Población | Periodo | Comprobado con |
+|---|---|---|---|---|---|
+| Concentración típica en los tres principales compradores | 73,06 % | mediana, entre productos, de (ventas a sus 3 primeros países ÷ ventas del producto × 100) | productos (partidas) de origen Antioquia vendidos al exterior, con USD 1 M o más en el año | 2025 | SQL (MEDIAN sobre la tabla base) |
+| Participación de Estados Unidos en las ventas al exterior | 28,93 % | ventas a EE. UU. ÷ ventas al exterior × 100 | todo lo que Antioquia vendió al exterior (mercancía de origen Antioquia, sin zonas francas) | 2025 | cuenta a mano: 2.998.534.572 ÷ 10.364.191.995 |
+| Países compradores del producto típico | 18 países | mediana, entre productos, del número de países distintos que le compraron | productos (partidas) de origen Antioquia vendidos al exterior, con USD 1 M o más en el año | 2025 | SQL (COUNT DISTINCT y MEDIAN) |
+| Cambio de la concentración típica, 2016 → 2025 | -3,53 puntos porcentuales | concentración típica 2025 − concentración típica 2016 | productos de origen Antioquia vendidos al exterior con USD 1 M o más en cada año | 2016 → 2025 | SQL (MEDIAN de 2025 − MEDIAN de 2016) |
+
+**Límite:** 0 filas a revisión en la limpieza (sesión 5), así que ningún indicador cambia. Los productos con menos de USD 1 M en el año no entran a la concentración ni a los países por producto: en 2025 quedan 225 productos, que suman el 99 % de lo vendido.
 
 ### 7. Fuera de alcance
 Determinar por qué los países compran o dejan de comprar determinados productos, predecir exportaciones futuras o estimar el impacto económico total de perder un comprador (sobre el empleo, el PIB o cuánto se podría vender en otros mercados).
@@ -104,8 +109,8 @@ Las consultas que dan estas cifras están en [consultas/](consultas/).
 | `datos/limpios/` | BD depurada en parquet (insumo de la principal), directorio antioqueño (CSV y Excel), serie mensual, validaciones y NIT con ciudad del comprador por completar |
 | `consultas/` | Consultas SQL comentadas, con su cifra de control (sesión 3) |
 | [resolver/](resolver/) | Cómo se resolvió la concentración de las exportaciones de Antioquia por país y producto (2016-2025): paso a paso, consultas con su cifra de control y scripts para reproducirlo |
-| `notebooks/` | Cuaderno de Colab: consultas sobre la muestra y sobre la BD depurada (sesiones 3 a 5) |
-| `tablero/` | Capturas y enlace del tablero (sesión 6) |
+| `notebooks/` | Cuadernos de Colab: consultas (sesión 3), limpieza de la muestra (sesión 5) e indicadores (sesión 6) |
+| `tablero/` | La tabla del tablero, sus capturas y su enlace (sesión 7) |
 | `docs/` | Metodología, fuentes, limpieza detallada y cómo correr el proceso completo |
 | `crear_bd_analitica.py` | Arma la BD principal en un solo archivo DuckDB desde los parquet del repositorio |
 | `pipeline/`, `run_pipeline.py`, `crear_bd_depurada.py`, `config.py`, `requirements.txt` | Código que descarga, une, limpia y prepara los datos: pasos 1 a 10 (avanzado; ver [docs/pipeline.md](docs/pipeline.md)) |
@@ -123,7 +128,7 @@ Las consultas que dan estas cifras están en [consultas/](consultas/).
 - **Toda ayuda de IA queda explícita** en la [bitácora](bitacora.md): qué le pedimos, qué aceptamos o cambiamos y cómo lo verificamos. Cada integrante debe poder explicar con sus palabras qué se hizo, por qué y cómo se comprobó.
 - Es **público**: nada de datos personales (nombres, cédulas, teléfonos, correos, direcciones), contraseñas ni llaves. Por eso no se publican el nombre ni el domicilio del comprador en el exterior, que puede ser una persona, ni la dirección de las personas naturales.
 - Lo que está en `datos/originales/` no se modifica: se guarda tal como se descargó.
-- Lo que está en `datos/limpios/` se produce con código (`pipeline/` o `notebooks/`), nunca a mano.
+- Lo que está en `datos/limpios/` se produce con código (`pipeline/`, `resolver/scripts/` o `notebooks/`), nunca a mano.
 - Cada commit dice en su mensaje **qué** se decidió y **por qué**.
 
 ---
