@@ -18,6 +18,7 @@ Empieza por **[como_se_resolvio_concentracion_antioquia.md](como_se_resolvio_con
 | `scripts/nombres.py` | Nombres cortos en español de las partidas que se citan en el informe |
 | `scripts/correr_consultas.py` | Corre todas las consultas de `consultas/` y muestra cada resultado junto a su cifra de control |
 | `scripts/verificacion_pandas.py` | Recalcula el dato a confirmar de 2025 por otra vía (pandas sobre la BD principal) |
+| `scripts/exportar_base_indicadores.py` | Resume la tabla `ant` a una fila por año × partida × país y escribe `datos/limpios/antioquia_partida_pais_anio.csv`, la base del cuaderno de indicadores (sesión 6) |
 
 ## Las consultas
 
@@ -47,6 +48,7 @@ python crear_bd_analitica.py                    # la BD principal (2024-2026), s
 python resolver/scripts/descargar.py            # 98 archivos de la DIAN; si se corta, vuelve a correrlo y sigue donde iba
 python resolver/scripts/extraer.py              # zip -> parquet
 python resolver/scripts/analisis.py             # arma resolver/scripts/analisis.duckdb
+python resolver/scripts/exportar_base_indicadores.py  # datos/limpios/antioquia_partida_pais_anio.csv (sesión 6)
 python resolver/scripts/correr_consultas.py     # corre las consultas y muestra cada cifra de control
 python resolver/scripts/verificacion_pandas.py  # segunda vía para el dato a confirmar
 ```
