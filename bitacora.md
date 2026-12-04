@@ -43,6 +43,28 @@ Una línea por decisión: qué decidimos y por qué. Lo más reciente arriba.
 
 El detalle con el FOB afectado está en [docs/limpieza_bd_depurada.md](docs/limpieza_bd_depurada.md) y en [docs/log_bd_depurada.csv](docs/log_bd_depurada.csv).
 
+### Cuaderno de limpieza de la muestra (sesión 5, `notebooks/02_limpieza.ipynb`)
+
+Líneas de la celda 10. Ninguna regla quita filas: no hay copias exactas ni la misma línea repetida, y lo demás se corrige sin perder filas. Conciliación: original 1.000 = limpias 1.000 + quitadas 0 + a revisión 0 (cuadra).
+
+- Copias exactas · 0 filas · quitar · La misma línea de una declaración registrada dos veces
+- Misma línea con contenido distinto · 0 filas · revisar · Si el mismo formulario y serie aparece dos veces con datos distintos, no sabemos cuál es la buena
+- Valor FOB en cero o negativo · 0 filas · revisar · Una exportación sin valor no se puede sumar; no se inventa el valor
+- Peso neto mayor que el bruto · 0 filas · revisar · El peso sin empaque no puede ser mayor que con empaque
+- Quitar la columna FECHA_PROCESO · 0 filas · corregir · Tiene un solo valor en todas las filas (202609): no distingue ninguna línea (regla de Julio César)
+- Fecha imposible · 0 filas · revisar · La fecha no existe o no tiene el formato AAAAMMDD; no se inventa (regla de Julio César)
+- Reemplazar en TIPO_DESPACHO: Correción -> Corrección · 6 filas · corregir · Error de digitación de la DIAN: es la misma categoría
+- Código COD_REGION_ORIGEN con 2 dígitos · 141 filas · corregir · El departamento de origen es un código de 2 dígitos: Antioquia es 05, no 5
+- Código COD_DPTO_EXPORTADOR con 5 dígitos · 118 filas · corregir · El municipio es un código DIVIPOLA de 5 dígitos: Medellín es 05001, no 5001
+- Unificar escritura de ADUANA_DESPACHO · 887 filas · corregir · Espacios dobles o al borde del texto: el mismo nombre se vería como dos
+- Unificar escritura de ADUANA_SALIDA · 968 filas · corregir · Espacios dobles o al borde del texto: el mismo nombre se vería como dos
+- Unificar escritura de RAZON_SOCIAL_EXPORTADOR · 351 filas · corregir · Espacios dobles o al borde del texto: el mismo nombre se vería como dos
+- Unificar escritura de RAZON_SOCIAL_DECLARANTE · 323 filas · corregir · Espacios dobles o al borde del texto: el mismo nombre se vería como dos
+- NIT 0 a vacío · 5 filas · corregir · Persona natural: la DIAN oculta su documento. Vacío = no se publica, no es un NIT
+- Cifra antes · después · por qué: la consulta 1 sobre la muestra (origen Antioquia al exterior) da 0 líneas en el original y 140 líneas (USD 0,407 M) en la base limpia · En el original el código de Antioquia viene como 5 y la consulta filtra el texto '05'.
+
+### Base completa (paso 9 del pipeline)
+
 - Persona natural por NIT y líneas de septiembre de 2024 atribuidas a su empresa · 107.212 líneas (USD 4.102 M) · La DIAN enmascaró la razón social de 3.927 empresas.
 - NIT sin dígito de verificación ni ceros a la izquierda; NIT «0» de personas naturales a vacío · 16.714 líneas de personas naturales · Un mismo NIT debe escribirse igual en todas las tablas.
 - Nombre y domicilio del comprador retirados; dirección de personas naturales vacía · 3.611.689 líneas con comprador y 67 con dirección de persona · Datos personales en un repositorio público.
@@ -82,4 +104,5 @@ El detalle está en [docs/bd_principal_capa_analitica.md](docs/bd_principal_capa
 - Le pedimos a Claude un diagnóstico de la BD depurada y una capa de preparación para analizarla (paso 10, BD principal) · Aceptamos las 10 propuestas con cambios: no borrar "Departamentos varios", la empresa del SECOP imposible ni julio a septiembre de 2026; no tocar el FOB; subir el umbral de ajuste de 30 a 100 veces la mediana · Lo verificamos con aserciones (mismas líneas y FOB que la depurada), cuadre con DANE y MinCIT, revisión manual de casos ajustados (café, flores, plásticos), cero huérfanos y una reconstrucción idéntica desde los parquet del repositorio.
 - Le pedimos a Claude diligenciar la guía 2 de la sesión 3 (dos consultas por PR) con la BD depurada · Aceptamos la tabla de hechos de septiembre de 2026 y el filtro de origen Antioquia sin zonas francas ni destino Colombia · Lo verificamos corriendo las consultas sobre el archivo de GitHub: 115.049 filas, 26.152 filtradas y 109 países que suman esas 26.152.
 - Le pedimos a Claude explicar paso a paso cómo se resolvió la pregunta de concentración de las exportaciones de Antioquia por país y producto (2016-2025), con las consultas en el formato de la guía 2 · Aceptamos traer 2016-2023 de las bases mensuales de la DIAN con las mismas reglas de la BD principal, y medir la vulnerabilidad como la pérdida directa si un comprador deja de importar · Lo verificamos con el cuadre contra la BD principal en enero y julio de 2024 (5.641 combinaciones, 0 diferencias), los totales anuales frente a cifras publicadas y un segundo cálculo en pandas del dato a confirmar (225 productos, 70,1 % ponderado, 73,1 % mediana). Queda en [resolver/](resolver/).
+- Le pedimos a una IA adaptar el cuaderno `02_limpieza` de la plantilla del curso a nuestra muestra, conservando las dos reglas de Julio César · Qué aceptamos o cambiamos: PENDIENTE (lo escribe el equipo después de revisarlo) · Lo verificamos con la conciliación (1.000 = 1.000 + 0 + 0), con «Reiniciar y ejecutar todo» y comparando cada regla con las de la base completa (paso 9).
 - Le pedimos a Claude aplicar los comentarios del profe sobre los PR #6 a #8 y sobre la formulación · Decidimos nosotros el periodo (2016-2025) y el alcance (entra la exposición directa, no el impacto económico total); Claude redactó la ficha v2 y las correcciones · Lo verificamos recalculando el porcentaje de EE. UU. sobre el parquet de septiembre de 2026 con los valores completos (26,25 % → 26,2 %) y revisando que la ficha, el «resolver» y la bitácora digan el mismo periodo y el mismo alcance.
