@@ -18,6 +18,8 @@ Aquí quedan los datos después de limpiarlos. Cada archivo de esta carpeta se p
 | `serie_mensual_antioquia.csv` | FOB y número de exportadores por mes |
 | `validacion_mincit_nme.csv`, `validacion_madr_agricolas.csv` | Cuadre contra las cifras oficiales |
 | `cobertura.json` | Periodo cubierto, totales y fecha de proceso |
+| `exportaciones_muestra_limpio.csv` | La muestra de `datos/originales/` después de las reglas del cuaderno `notebooks/02_limpieza.ipynb` (1.000 filas, 69 columnas) |
+| `exportaciones_muestra_revision.csv` | Lo que esa limpieza mandó a revisión: 0 filas (solo el encabezado) |
 
 ## La BD en un solo archivo
 
