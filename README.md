@@ -7,6 +7,7 @@ Equipo E9 · Análisis de Datos Básico · Estud-IA (Capa 2- Sebastian Gaviria L
 > ### BD principal para trabajar: `BD_exportaciones_Colombia_analitica`
 >
 > **Esta es la base de datos a procesar.** Todo análisis, consulta, cuaderno o tablero parte de ella. Tiene las exportaciones de Colombia de enero de 2024 a septiembre de 2026 (3.613.237 líneas, USD 142.059,8 M FOB) ya depuradas, con llaves primarias y foráneas, catálogos completos, banderas de precios atípicos, pesos y cantidades corregidos, cifras de Supersociedades comparables, panel por empresa y vistas listas para usar. Cuadra con el DANE en 2024, 2025 y enero-septiembre de 2026 (diferencia máxima 0,009 %).
+> NOTA: por completitud del datos, vamos a utilizar los dos años completos, los cuales serían 2024-2025.
 >
 > ```bash
 > pip install -r requirements.txt
