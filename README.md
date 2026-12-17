@@ -46,10 +46,10 @@ El directorio de exportadores (una fila por empresa, con su ranking, sector, val
 ### 5. Periodo
 > ¿Qué fechas cubren los datos?
 
-De enero de 2016 a diciembre de 2025: diez años completos.
+De enero de 2024 a septiembre de 2026: dos años y nueve meses.
 
 - 2024 y 2025 salen de la BD principal.
-- 2016 a 2023 salen de las bases mensuales de la DIAN, procesadas con las mismas reglas. En enero y julio de 2024 ese método da exactamente lo mismo que la BD principal (5.641 combinaciones de mes, país y producto, cero diferencias), y los totales anuales cuadran con cifras publicadas. El detalle está en [resolver/](resolver/).
+- 2024 a 2026 salen de las bases mensuales de la DIAN, procesadas con las mismas reglas. En enero y julio de 2024 ese método da exactamente lo mismo que la BD principal (5.641 combinaciones de mes, país y producto, cero diferencias), y los totales anuales cuadran con cifras publicadas. El detalle está en [resolver/](resolver/).
 - La BD principal llega hasta septiembre de 2026, pero 2026 queda por fuera: es un año incompleto y no se puede comparar con los demás.
 
 ### 6. Cuatro indicadores
@@ -57,10 +57,14 @@ De enero de 2016 a diciembre de 2025: diez años completos.
 
 | Indicador | Valor | Fórmula | Población | Periodo | Comprobado con |
 |---|---|---|---|---|---|
-| Concentración típica en los tres principales compradores | 73,06 % | mediana, entre productos, de (ventas a sus 3 primeros países ÷ ventas del producto × 100) | productos (partidas) de origen Antioquia vendidos al exterior, con USD 1 M o más en el año | 2025 | SQL (MEDIAN sobre la tabla base) |
-| Participación de Estados Unidos en las ventas al exterior | 28,93 % | ventas a EE. UU. ÷ ventas al exterior × 100 | todo lo que Antioquia vendió al exterior (mercancía de origen Antioquia, sin zonas francas) | 2025 | cuenta a mano: 2.998.534.572 ÷ 10.364.191.995 |
-| Países compradores del producto típico | 18 países | mediana, entre productos, del número de países distintos que le compraron | productos (partidas) de origen Antioquia vendidos al exterior, con USD 1 M o más en el año | 2025 | SQL (COUNT DISTINCT y MEDIAN) |
-| Cambio de la concentración típica, 2016 → 2025 | -3,53 puntos porcentuales | concentración típica 2025 − concentración típica 2016 | productos de origen Antioquia vendidos al exterior con USD 1 M o más en cada año | 2016 → 2025 | SQL (MEDIAN de 2025 − MEDIAN de 2016) |
+| Concentración de las ventas en los 3 principales países compradores (EE. UU., Italia y Canadá) | 42,92 % (mínimo) | Suma de lo vendido a esos 3 países ÷ total exportado. Lo vendido a cada país = `FOB_USD_TOTAL` × porcentaje del destino en `TOP3_PAISES_DESTINO` | 3.195 empresas exportadoras | Ene 2024 – sep 2026 | Power BI y Python (pandas) |
+| Participación de Estados Unidos en las ventas al exterior | 26,4 % (mínimo) | Lo vendido a EE. UU. ÷ total exportado | 3.195 empresas exportadoras | Ene 2024 – sep 2026 | Power BI y Python (pandas) |
+| Países de destino de la empresa típica | 2 países | Mediana de `N_PAISES_DESTINO` | 3.195 empresas exportadoras | Ene 2024 – sep 2026 | Power BI (MEDIAN) y Python (pandas) |
+| Empresas que venden a un solo país | 49,1 % (1.568 de 3.195) | Empresas con `N_PAISES_DESTINO` = 1 ÷ total de empresas | 3.195 empresas exportadoras | Ene 2024 – sep 2026 | Power BI y Python (pandas) |
+| Peso del sector minero-energético en las exportaciones | 54,5 % | Suma de `FOB_USD_TOTAL` del sector minero-energético ÷ suma total de `FOB_USD_TOTAL` | 3.195 empresas exportadoras | Ene 2024 – sep 2026 | Python (pandas) |
+| Parte agrícola de lo que compra EE. UU. | 38,5 % (estimado) | Lo vendido a EE. UU. por empresas del sector agrícola y agroindustrial ÷ lo vendido a EE. UU. | Empresas con EE. UU. entre sus 3 principales destinos | Ene 2024 – sep 2026 | Power BI y Python (pandas) |
+| Total exportado | 31.367 millones de USD | Suma de `FOB_USD_TOTAL` | 3.195 empresas exportadoras | Ene 2024 – sep 2026 | Power BI (SUM) y Python (pandas) |
+| Empresas exportadoras | 3.195 | Conteo de NIT distintos | Directorio de exportadores antioqueños | Ene 2024 – sep 2026 | Power BI (DISTINCTCOUNT) y Python (pandas)
 
 **Límite:** 0 filas a revisión en la limpieza (sesión 5), así que ningún indicador cambia. Los productos con menos de USD 1 M en el año no entran a la concentración ni a los países por producto: en 2025 quedan 225 productos, que suman el 99 % de lo vendido.
 
